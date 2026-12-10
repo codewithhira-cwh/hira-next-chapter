@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080812">
+<title>HIRA — The Next Chapter</title>
+<style>
+:root{--bg:#080812;--panel:#121225;--line:#292744;--purple:#a78bfa;--pink:#ec8cff;--muted:#aaa8c2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#291344 0,transparent 38%),var(--bg);color:#f7f3ff;font-family:system-ui,-apple-system,sans-serif}
+header{padding:28px 20px 16px}.eyebrow{color:var(--purple);letter-spacing:3px;font-size:11px;font-weight:800}
+h1{font-size:30px;line-height:1.08;margin:10px 0 8px}p{color:var(--muted);line-height:1.55}
+main{padding:0 16px 36px;max-width:720px;margin:auto}.hero{padding:20px;border:1px solid #4d3470;border-radius:22px;background:linear-gradient(135deg,#201333,#111126 70%);box-shadow:0 16px 50px #0008}
+.hero strong{font-size:13px;color:#d8c7ff}.hero .quote{font-size:20px;color:white;font-weight:650;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.tile{min-height:118px;text-align:left;color:white}.tile .symbol{font-size:22px}.tile b{display:block;margin-top:9px}.tile small{color:var(--muted)}
+.panel{margin:12px 0}.panel h2{font-size:18px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+button{border:1px solid #59427c;background:#26183c;color:white;border-radius:12px;padding:11px 14px;font-weight:700}
+input,textarea{width:100%;background:#090916;color:white;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;margin:7px 0}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+#story{display:none}.hidden{display:none}.tag{display:inline-block;color:#e8d8ff;border:1px solid #60458a;padding:5px 9px;border-radius:30px;font-size:11px}
+footer{text-align:center;padding:18px;color:#77738f;font-size:11px}
+</style></head>
+<body>
+<header><div class="eyebrow">CODEWITHHIRA PRESENTS</div><h1>HIRA — THE<br>NEXT CHAPTER</h1><p>Your story. Your vision. Your next move.</p></header>
+<main>
+<section class="hero"><span class="tag">BIRTHDAY EDITION · 03 JAN</span><div class="quote">“The next chapter is yours to build.”</div><p>A personal space for your journey, ideas and future plans.</p></section>
+<div class="grid">
+<button class="tile" onclick="show('story')"><span class="symbol">◈</span><b>THE STORY OF HIRA</b><small>Your journey so far</small></button>
+<button class="tile" onclick="show('empire')"><span class="symbol">⌘</span><b>CODEWITHHIRA</b><small>Build. Learn. Launch.</small></button>
+<button class="tile" onclick="show('capsule')"><span class="symbol">✉</span><b>TIME CAPSULE 2030</b><small>A note to future you</small></button>
+<button class="tile" onclick="show('assistant')"><span class="symbol">✧</span><b>HIRA AI</b><small>Assistant space</small></button>
+</div>
+<section id="story" class="panel"><h2>THE STORY OF HIRA</h2><p>From a curious kid with big questions to a BCA student building toward a future in technology — this is a story still being written.</p><p><b>Chapter 01 · The learner</b><br>Every school, every new place and every challenge became part of the foundation.</p><p><b>Chapter 02 · The builder</b><br>Learning code, creating projects and shaping CODEWITHHIRA one step at a time.</p><p><b>Chapter 03 · The next chapter</b><br>Keep learning. Build useful things. Earn trust through real work.</p><button onclick="hideAll()">Close</button></section>
+<section id="empire" class="panel hidden"><h2>CODEWITHHIRA</h2><p><b>Vision:</b> An AI-powered developer ecosystem for tools, Python projects, websites and learning resources.</p><p>Focus: ship small useful products, listen to users, improve quality and build sustainable revenue.</p><div class="row"><button onclick="window.open('https://codehira-ai.vercel.app','_blank')">Open CODEWITHHIRA</button><button onclick="window.open('https://github.com/codewithhira-cwh','_blank')">GitHub</button></div><button onclick="hideAll()" style="margin-top:10px">Close</button></section>
+<section id="capsule" class="panel hidden"><h2>TIME CAPSULE · 2030</h2><p>Write a private note for your future self. It stays on this device in this app's local storage.</p><textarea id="letter" placeholder="Dear future HIRA..."></textarea><div class="row"><button onclick="saveLetter()">Save letter</button><button onclick="loadLetter()">Load saved letter</button></div><p id="saved" class="muted"></p><button onclick="hideAll()">Close</button></section>
+<section id="assistant" class="panel hidden"><h2>HIRA AI</h2><p>This version includes an offline assistant workspace. Live AI responses need a securely connected AI provider; never paste private API keys into a public website or shared source code.</p><textarea id="prompt" placeholder="Write what you want help planning..."></textarea><button onclick="localPlan()">Create an action prompt</button><p id="reply" class="muted"></p><button onclick="hideAll()">Close</button></section>
+<section class="panel"><h2>YOUR NORTH STAR</h2><p>Complete BCA. Become a capable software developer. Grow CODEWITHHIRA through real products and paying customers. Build financial independence step by step.</p><p class="muted">One honest step every day beats a perfect plan that never ships.</p></section>
+</main><footer>MADE FOR HIRA · CODEWITHHIRA · VERSION 1.0</footer>
+<script>
+function show(id){hideAll();document.getElementById(id).style.display='block';document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function hideAll(){['story','empire','capsule','assistant'].forEach(id=>document.getElementById(id).style.display='none')}
+function saveLetter(){localStorage.setItem('hira2030',document.getElementById('letter').value);document.getElementById('saved').textContent='Saved on this device.'}
+function loadLetter(){document.getElementById('letter').value=localStorage.getItem('hira2030')||'';document.getElementById('saved').textContent='Loaded saved note, if one exists.'}
+function localPlan(){let v=document.getElementById('prompt').value.trim();document.getElementById('reply').textContent=v?'Action prompt: Break this goal into (1) the next 15-minute step, (2) required tools, (3) a clear done condition, and (4) one risk to check. Your input: '+v:'Write a goal first.'}
+</script></body></html>
